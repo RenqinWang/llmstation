@@ -1,0 +1,3 @@
+ETH-LLMSys/Meta-Llama-3.1-8B-LoRA:/root/scratch/models--ETH-LLMSys--Meta-Llama-3.1-8B-LoRA/snapshots/3b9778456723f91c688bfbbe854631a58df4eaef
+ETH-LLMSys/Meta-Llama-3.1-8B-LoRA-rank-16:/root/scratch/models--ETH-LLMSys--Meta-Llama-3.1-8B-LoRA-rank-16/snapshots/7ac396c06c6cfda7342eb879a755a5356b6068dd
+ETH-LLMSys/Meta-Llama-3.1-8B-LoRA-rank-32:/root/scratch/models--ETH-LLMSys--Meta-Llama-3.1-8B-LoRA-rank-32/snapshots/9fb4e2e98ba035e3829abc8e980b94d27f4b2b68
