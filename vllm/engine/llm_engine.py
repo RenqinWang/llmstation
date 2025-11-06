@@ -2169,7 +2169,7 @@ def finetune(
         dataset["train"],
         shuffle=False,
         collate_fn=DataCollatorForLanguageModeling(tokenizer, mlm=False),
-        batch_size=1,
+        batch_size=2,
         pin_memory=False,
     )
     dataloader_iter = itertools.cycle(iter(dataloader))
