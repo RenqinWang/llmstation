@@ -127,9 +127,21 @@ def sample_random_requests(
             context_tokens = int(row['ContextTokens'])
             generated_tokens = int(row['GeneratedTokens'])
             
-            # Parse timestamp
-            from datetime import datetime
-            timestamp = datetime.strptime(timestamp_str, '%Y-%m-%d %H:%M:%S.%f')
+            # Parse timestamp: normalize fractional seconds to max 6 digits to avoid
+            # ValueError: "unconverted data remains" (e.g., 2023-..6805900 -> 7 digits)
+            ts = timestamp_str.strip()
+            if '.' in ts:
+                head, frac = ts.split('.', 1)
+                # Keep only digits in fractional part, trim/pad to 6 digits (microseconds)
+                frac_digits = ''.join(ch for ch in frac if ch.isdigit())
+                if len(frac_digits) > 6:
+                    frac_digits = frac_digits[:6]
+                else:
+                    frac_digits = frac_digits.ljust(6, '0')
+                ts_norm = f"{head}.{frac_digits}"
+            else:
+                ts_norm = ts
+            timestamp = datetime.strptime(ts_norm, '%Y-%m-%d %H:%M:%S.%f')
             
             # Calculate relative time offset from first request
             if first_timestamp is None:
@@ -261,9 +273,10 @@ def calculate_metrics(
         median_itl_ms=np.median(itls or 0) * 1000,
         percentiles_itl_ms=[(p, np.percentile(itls or 0, p) * 1000)
                             for p in selected_percentiles],
-        mean_e2el_ms=np.median(e2els or 0) * 1000,
+        # Correct mean/median assignments for E2EL
+        mean_e2el_ms=np.mean(e2els or 0) * 1000,
         std_e2el_ms=np.std(e2els or 0) * 1000,
-        median_e2el_ms=np.mean(e2els or 0) * 1000,
+        median_e2el_ms=np.median(e2els or 0) * 1000,
         percentiles_e2el_ms=[(p, np.percentile(e2els or 0, p) * 1000)
                              for p in selected_percentiles],
     )

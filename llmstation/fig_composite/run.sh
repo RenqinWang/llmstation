@@ -55,7 +55,7 @@ nohup vllm serve $local_model_path \
 	> $vllm_server_log 2>&1 &
 vllm_pid=$!
 echo "vLLM runs in process ${vllm_pid}"
-init_secs=200
+init_secs=150
 echo "Wait $init_secs seconds for vLLM initialization before benchmarking."
 echo "You can increase/decrease the time according to your environments"
 sleep $init_secs
@@ -63,7 +63,7 @@ sleep $init_secs
 
 start_line=$(wc -l < "${lms_output_dir}/lms.log")
 
-python ../../python/benchmark_serving_trueload.py \
+python ../../python/benchmark_serving_composite.py \
         --backend vllm --model $local_model_path \
 		--request-rate $request_rate \
         --csv-file-path $csv_file_path \
